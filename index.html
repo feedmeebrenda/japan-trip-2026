@@ -88,16 +88,6 @@
   .title { font-size: 26px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
   .subtitle { font-size: 14px; color: var(--text-secondary); margin: 0; }
 
-  /* route strip */
-  .route {
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px 16px; margin-bottom: 20px; box-shadow: var(--card-shadow);
-    font-size: 13px; font-weight: 600;
-  }
-  .route .stop { padding: 4px 8px; border-radius: 6px; background: var(--page); color: var(--text-primary); }
-  .route .arrow { color: var(--text-muted); font-weight: 400; }
-
   /* stat tiles */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
   .stat-tile {
@@ -173,14 +163,18 @@
     background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: var(--card-shadow); padding: 18px 20px; margin-top: 8px;
   }
-  .bar-row { margin-bottom: 16px; }
-  .bar-row:last-child { margin-bottom: 0; }
-  .bar-label-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-  .bar-label { font-weight: 600; }
-  .bar-value { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
-  .bar-track { height: 10px; background: var(--grid); border-radius: 5px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 5px 0 0 5px; }
-  .bar-pp { font-size: 11px; color: var(--text-muted); margin-top: 4px; text-align: right; font-variant-numeric: tabular-nums; }
+  .budget-list { display: flex; flex-direction: column; }
+  .budget-row {
+    display: flex; align-items: baseline; gap: 10px; padding: 10px 0;
+    border-bottom: 1px dashed var(--grid);
+  }
+  .budget-row:first-child { padding-top: 0; }
+  .budget-row:last-child { border-bottom: none; }
+  .budget-swatch { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; align-self: center; }
+  .budget-name { font-size: 13.5px; font-weight: 600; flex: 1; }
+  .budget-figures { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .budget-amt { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .budget-amt-pp { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .budget-total {
     display: flex; justify-content: space-between; align-items: baseline;
     margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--grid);
@@ -214,18 +208,6 @@
     <p class="eyebrow">Trip itinerary</p>
     <h1 class="title">Japan Winter 2026–27</h1>
     <p class="subtitle">Thu, Dec 24, 2026 → Sun, Jan 17, 2027 · 25 days · Hokkaido (Otaru, Rusutsu) → Nagano (Hakuba)</p>
-  </div>
-
-  <div class="route">
-    <span class="stop">TPE</span><span class="arrow">✈ →</span>
-    <span class="stop">CTS (Otaru)</span><span class="arrow">→</span>
-    <span class="stop">Rusutsu</span><span class="arrow">→</span>
-    <span class="stop">Sapporo</span><span class="arrow">→</span>
-    <span class="stop">CTS</span><span class="arrow">✈ →</span>
-    <span class="stop">MMJ (Matsumoto)</span><span class="arrow">🚌 →</span>
-    <span class="stop">Hakuba</span><span class="arrow">🚗🚄 →</span>
-    <span class="stop">Narita</span><span class="arrow">✈ →</span>
-    <span class="stop">TPE</span>
   </div>
 
   <div class="stats">
@@ -532,20 +514,31 @@
 
   <div class="section-title">Budget booked so far <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— split 2 ways</span></div>
   <div class="budget-wrap">
-    <div class="bar-row">
-      <div class="bar-label-row"><span class="bar-label">Flights</span><span class="bar-value">NT$126,784</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--flight);"></div></div>
-      <div class="bar-pp">NT$63,392 / person</div>
-    </div>
-    <div class="bar-row">
-      <div class="bar-label-row"><span class="bar-label">Otaru Airbnb</span><span class="bar-value">NT$79,877</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:63%; background:var(--transit);"></div></div>
-      <div class="bar-pp">NT$39,938 / person</div>
-    </div>
-    <div class="bar-row">
-      <div class="bar-label-row"><span class="bar-label">Rusutsu Resort Hotel</span><span class="bar-value">NT$52,961</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:42%; background:var(--stay);"></div></div>
-      <div class="bar-pp">NT$26,481 / person</div>
+    <div class="budget-list">
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--flight);"></span>
+        <span class="budget-name">Flights</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$126,784</span>
+          <span class="budget-amt-pp">NT$63,392 / person</span>
+        </span>
+      </div>
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--transit);"></span>
+        <span class="budget-name">Otaru Airbnb</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$79,877</span>
+          <span class="budget-amt-pp">NT$39,938 / person</span>
+        </span>
+      </div>
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--stay);"></span>
+        <span class="budget-name">Rusutsu Resort Hotel</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$52,961</span>
+          <span class="budget-amt-pp">NT$26,481 / person</span>
+        </span>
+      </div>
     </div>
     <div class="budget-total">
       <span class="lbl">Total booked</span>
@@ -555,7 +548,7 @@
       <span class="lbl">Per person (÷2)</span>
       <span class="val">NT$129,811</span>
     </div>
-    <p class="footnote">Bars scaled to the largest line item (Flights). Figures come straight from the "Total" tab in your spreadsheet, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, and any bus/transit tickets.</p>
+    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, and any bus/transit tickets.</p>
   </div>
 
   <p class="footnote" style="margin-top:24px;">Built from "Japan 26_27.xlsx". Gaps in the timeline reflect gaps in the source sheet, not necessarily free days.</p>
