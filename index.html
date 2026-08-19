@@ -216,6 +216,24 @@
     font-size: 13.5px; line-height: 1.9; color: var(--text-primary);
     white-space: pre-wrap; word-break: break-word;
   }
+
+  /* tabs */
+  .tabs {
+    display: flex; gap: 22px; margin: 8px 4px 24px; border-bottom: 1px solid var(--grid);
+  }
+  .tab-btn {
+    appearance: none; background: transparent; border: none; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-muted);
+    padding: 0 2px 10px; border-bottom: 2px solid transparent; display: flex; align-items: center; gap: 6px;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active { color: var(--text-primary); border-bottom-color: var(--stay); }
+  .tab-count {
+    font-size: 11px; font-weight: 700; color: var(--warning-text); background: rgba(250,178,25,0.16);
+    border-radius: 999px; padding: 1px 7px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
 </style>
 </head>
 <body>
@@ -249,6 +267,14 @@
       <div class="stat-sub">≈ NT$129,811 / person</div>
     </div>
   </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="itinerary" onclick="showTab('itinerary')">Itinerary</button>
+    <button class="tab-btn" data-tab="tobook" onclick="showTab('tobook')">To Book <span class="tab-count">7</span></button>
+    <button class="tab-btn" data-tab="budget" onclick="showTab('budget')">Budget</button>
+  </div>
+
+  <div class="tab-panel active" id="panel-itinerary">
 
   <div class="section-title">Day-by-day timeline</div>
   <div class="legend">
@@ -551,6 +577,10 @@
 
   </div>
 
+  </div><!-- /panel-itinerary -->
+
+  <div class="tab-panel" id="panel-tobook">
+
   <div class="section-title">Open items</div>
   <div class="todo-box">
     <div class="todo-item">
@@ -563,46 +593,7 @@
     </div>
   </div>
 
-  <div class="section-title">Budget booked so far <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— split 2 ways</span></div>
-  <div class="budget-wrap">
-    <div class="budget-list">
-      <div class="budget-row">
-        <span class="budget-swatch" style="background:var(--flight);"></span>
-        <span class="budget-name">Flights</span>
-        <span class="budget-figures">
-          <span class="budget-amt">NT$126,784</span>
-          <span class="budget-amt-pp">NT$63,392 / person</span>
-        </span>
-      </div>
-      <div class="budget-row">
-        <span class="budget-swatch" style="background:var(--transit);"></span>
-        <span class="budget-name">Otaru Airbnb</span>
-        <span class="budget-figures">
-          <span class="budget-amt">NT$79,877</span>
-          <span class="budget-amt-pp">NT$39,938 / person</span>
-        </span>
-      </div>
-      <div class="budget-row">
-        <span class="budget-swatch" style="background:var(--stay);"></span>
-        <span class="budget-name">Rusutsu Resort Hotel</span>
-        <span class="budget-figures">
-          <span class="budget-amt">NT$52,961</span>
-          <span class="budget-amt-pp">NT$26,481 / person</span>
-        </span>
-      </div>
-    </div>
-    <div class="budget-total">
-      <span class="lbl">Total booked</span>
-      <span class="val">NT$259,622</span>
-    </div>
-    <div class="budget-total-pp">
-      <span class="lbl">Per person (÷2)</span>
-      <span class="val">NT$129,811</span>
-    </div>
-    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, and any bus/transit tickets.</p>
-  </div>
-
-  <div class="section-title">Chartered cars (包車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— none confirmed yet, ready to send for quotes</span></div>
+  <div class="section-title" style="margin-top:28px;">Chartered cars (包車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— none confirmed yet, ready to send for quotes</span></div>
   <p class="footnote" style="margin-top:-4px; margin-bottom:12px;">Jan 2 為 4 位；Jan 8 兩段包車為 2 位。行李件數皆為每人 1 件託運 + 1 件雪板袋。</p>
   <div class="quote-grid">
 
@@ -658,8 +649,63 @@
     </div>
   </div>
 
+  </div><!-- /panel-tobook -->
+
+  <div class="tab-panel" id="panel-budget">
+
+  <div class="section-title" style="margin-top:8px;">Budget booked so far <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— split 2 ways</span></div>
+  <div class="budget-wrap">
+    <div class="budget-list">
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--flight);"></span>
+        <span class="budget-name">Flights</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$126,784</span>
+          <span class="budget-amt-pp">NT$63,392 / person</span>
+        </span>
+      </div>
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--transit);"></span>
+        <span class="budget-name">Otaru Airbnb</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$79,877</span>
+          <span class="budget-amt-pp">NT$39,938 / person</span>
+        </span>
+      </div>
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--stay);"></span>
+        <span class="budget-name">Rusutsu Resort Hotel</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$52,961</span>
+          <span class="budget-amt-pp">NT$26,481 / person</span>
+        </span>
+      </div>
+    </div>
+    <div class="budget-total">
+      <span class="lbl">Total booked</span>
+      <span class="val">NT$259,622</span>
+    </div>
+    <div class="budget-total-pp">
+      <span class="lbl">Per person (÷2)</span>
+      <span class="val">NT$129,811</span>
+    </div>
+    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, and any bus/transit tickets.</p>
+  </div>
+
+  </div><!-- /panel-budget -->
+
   <p class="footnote" style="margin-top:24px;">Built from "Japan 26_27.xlsx". Gaps in the timeline reflect gaps in the source sheet, not necessarily free days.</p>
 
 </div>
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(function (panel) {
+      panel.classList.toggle('active', panel.id === 'panel-' + name);
+    });
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.tab === name);
+    });
+  }
+</script>
 </body>
 </html>
