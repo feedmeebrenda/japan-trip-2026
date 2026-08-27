@@ -19,6 +19,7 @@
     --flight:  #2a78d6; /* categorical slot 1 blue */
     --transit: #eb6834; /* categorical slot 2 orange */
     --stay:    #1baf7a; /* categorical slot 3 aqua */
+    --accent4: #4a3aa7; /* categorical slot 7 violet */
 
     --flight-bg:  rgba(42,120,214,0.10);
     --transit-bg: rgba(235,104,52,0.10);
@@ -44,6 +45,7 @@
       --flight:  #3987e5;
       --transit: #d95926;
       --stay:    #199e70;
+      --accent4: #9085e9;
 
       --flight-bg:  rgba(57,135,229,0.14);
       --transit-bg: rgba(217,89,38,0.14);
@@ -68,6 +70,7 @@
     --flight:  #3987e5;
     --transit: #d95926;
     --stay:    #199e70;
+    --accent4: #9085e9;
 
     --flight-bg:  rgba(57,135,229,0.14);
     --transit-bg: rgba(217,89,38,0.14);
@@ -153,6 +156,8 @@
     display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 600;
     padding: 3px 8px; border-radius: 6px; background: rgba(250,178,25,0.16); color: var(--warning-text);
   }
+  .flag.ok { background: var(--stay-bg); color: var(--stay); }
+  .flag.warn2 { background: rgba(208,59,59,0.14); color: var(--critical); }
 
   .gap-note {
     padding: 10px 16px 14px; font-size: 12.5px; color: var(--text-muted); font-style: italic;
@@ -242,35 +247,35 @@
   <div class="header">
     <p class="eyebrow">Trip itinerary</p>
     <h1 class="title">Japan Winter 2026–27</h1>
-    <p class="subtitle">Thu, Dec 24, 2026 → Sun, Jan 17, 2027 · 25 days · Hokkaido (Otaru, Rusutsu) → Nagano (Hakuba)</p>
+    <p class="subtitle">Trip 1: Dec 24, 2026 – Jan 17, 2027 (Hokkaido → Nagano) &nbsp;·&nbsp; Trip 2: Feb 26 – Mar 5, 2027 (Yuzawa, Niigata)</p>
   </div>
 
   <div class="stats">
     <div class="stat-tile">
       <div class="stat-label">Trip length</div>
-      <div class="stat-value">25 days</div>
-      <div class="stat-sub">24 nights in Japan</div>
+      <div class="stat-value">2 trips</div>
+      <div class="stat-sub">33 days total · 31 nights in Japan</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Flights</div>
-      <div class="stat-value">3</div>
-      <div class="stat-sub">1 not yet booked</div>
+      <div class="stat-value">5</div>
+      <div class="stat-sub">2 not yet booked</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Bases</div>
-      <div class="stat-value">4</div>
-      <div class="stat-sub">Otaru · Rusutsu ×2 · Hakuba Views</div>
+      <div class="stat-value">5</div>
+      <div class="stat-sub">Otaru · Rusutsu ×2 · Hakuba Views · Yuzawa</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Booked so far (total)</div>
-      <div class="stat-value">NT$259,622</div>
-      <div class="stat-sub">≈ NT$129,811 / person</div>
+      <div class="stat-value">NT$336,972</div>
+      <div class="stat-sub">≈ NT$168,486 / person</div>
     </div>
   </div>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="itinerary" onclick="showTab('itinerary')">Itinerary</button>
-    <button class="tab-btn" data-tab="tobook" onclick="showTab('tobook')">To Book <span class="tab-count">7</span></button>
+    <button class="tab-btn" data-tab="tobook" onclick="showTab('tobook')">To Book <span class="tab-count">10</span></button>
     <button class="tab-btn" data-tab="budget" onclick="showTab('budget')">Budget</button>
   </div>
 
@@ -461,15 +466,16 @@
               <span class="event-detail">The Vale Rusutsu 10:30 → CTS 14:00</span>
               <div class="event-note">One continuous charter for 2 passengers — stops in Sapporo ~12:00–13:00 (option for lunch/rest)</div>
               <span class="flag">⚠ Not booked yet</span>
+              <span class="flag warn2">⚠ Only 35 min before the 14:35 flight — confirm this is enough time</span>
             </div>
           </div>
           <div class="event">
             <span class="badge flight">Flight</span>
             <div class="event-main">
-              <span class="event-title">JL4353 · CTS → MMJ</span><br>
-              <span class="event-detail">Depart 15:40 → Arrive Matsumoto 17:15</span>
-              <div class="event-note">Fare quoted TWD 8,423</div>
-              <span class="flag">⚠ Not booked yet — check availability in October</span>
+              <span class="event-title">JH216 · CTS → MMJ (富士夢航空 Fuji Dream Airlines)</span><br>
+              <span class="event-detail">Depart 14:35 (Terminal D) → Arrive Matsumoto 16:20</span>
+              <div class="event-note">Economy · Embraer 170</div>
+              <span class="flag ok">✓ Booked</span>
             </div>
           </div>
           <div class="event">
@@ -477,8 +483,9 @@
             <div class="event-main">
               <span class="event-title">Chartered car (包車)</span><br>
               <span class="event-detail">MMJ (Matsumoto Airport) → Hakuba</span>
-              <div class="event-note">Depart airport ~17:45–18:00 · charter for 2 passengers</div>
+              <div class="event-note">Recalculated for the new 16:20 arrival — pick up ~16:50–17:05 · charter for 2 passengers</div>
               <span class="flag">⚠ Not booked yet</span>
+              <span class="flag warn2">⚠ Old plan assumed a 17:15 arrival — confirm new pickup time with the charter company</span>
             </div>
           </div>
           <div class="event">
@@ -575,6 +582,59 @@
       </div>
     </div>
 
+    <!-- Segment 10: between trips -->
+    <div class="segment">
+      <div class="seg-card">
+        <div class="seg-head">
+          <div class="seg-head-main">
+            <div class="seg-date">Mon Jan 18 – Thu Feb 25</div>
+            <div class="seg-place">Home (Taipei)</div>
+          </div>
+        </div>
+        <div class="gap-note">Between trips — no travel logged for this period.</div>
+      </div>
+    </div>
+
+    <!-- Segment 11: Trip 2 - Yuzawa -->
+    <div class="segment active">
+      <div class="seg-card">
+        <div class="seg-head">
+          <div class="seg-head-main">
+            <div class="seg-date">Fri Feb 26 – Fri Mar 5</div>
+            <div class="seg-place">Trip 2 · Taipei → Yuzawa, Niigata</div>
+          </div>
+          <div class="seg-nights">7 nights</div>
+        </div>
+        <div class="events">
+          <div class="event">
+            <span class="badge flight">Flight</span>
+            <div class="event-main">
+              <span class="event-title">Flight to Japan (TBD)</span><br>
+              <span class="event-detail">Route &amp; time not yet decided</span>
+              <span class="flag">⚠ Not booked yet</span>
+            </div>
+          </div>
+          <div class="event">
+            <span class="badge stay">Stay</span>
+            <div class="event-main">
+              <span class="event-title">Hotel K</span><br>
+              <span class="event-detail">Feb 26 – Mar 5 · Yuzawa (湯澤)</span>
+              <div class="event-note">Total NT$77,350 — payment owed to 珍珍 (Jenjen), not yet paid</div>
+              <span class="flag">⚠ Payment pending</span>
+            </div>
+          </div>
+          <div class="event">
+            <span class="badge flight">Flight</span>
+            <div class="event-main">
+              <span class="event-title">Flight to Taipei (TBD)</span><br>
+              <span class="event-detail">Route &amp; time not yet decided</span>
+              <span class="flag">⚠ Not booked yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   </div><!-- /panel-itinerary -->
@@ -585,11 +645,23 @@
   <div class="todo-box">
     <div class="todo-item">
       <div class="todo-dot"></div>
-      <div class="todo-text"><b>Book JL4353 (CTS → MMJ, Jan 8):</b> <span>quoted around TWD 8,423 — check and book in October.</span></div>
+      <div class="todo-text"><b>Confirm the CTS connection time (Jan 8):</b> <span>charter now arrives CTS ~14:00, only 35 min before JH216 departs at 14:35 — check if that's workable or the charter needs to leave Rusutsu/Sapporo earlier.</span></div>
+    </div>
+    <div class="todo-item">
+      <div class="todo-dot"></div>
+      <div class="todo-text"><b>Update the MMJ → Hakuba charter pickup time:</b> <span>JH216 now lands 16:20 (was planned around 17:15) — reconfirm pickup (~16:50–17:05 estimated) with the charter company.</span></div>
     </div>
     <div class="todo-item">
       <div class="todo-dot soft"></div>
       <div class="todo-text"><b>Decide on the Sapporo lunch stop:</b> <span>the charter stops in Sapporo for roughly 1 hour (~12:00–13:00) — confirm if that's meant as a lunch/rest break.</span></div>
+    </div>
+    <div class="todo-item">
+      <div class="todo-dot"></div>
+      <div class="todo-text"><b>Pay 珍珍 (Jenjen) for Hotel K (Yuzawa):</b> <span>NT$77,350 total — not yet paid.</span></div>
+    </div>
+    <div class="todo-item">
+      <div class="todo-dot"></div>
+      <div class="todo-text"><b>Book flights for the Yuzawa trip (Feb 26 – Mar 5):</b> <span>round-trip not yet purchased.</span></div>
     </div>
   </div>
 
@@ -627,7 +699,7 @@
       <div class="quote-card-head">Jan 8 · MMJ (Matsumoto Airport) → Hakuba</div>
       <pre class="quote-body">接機地點：松本機場 Matsumoto Airport (MMJ)
 接機日期：2027/01/08（週五）
-接機時間：17:45–18:00
+接機時間：16:50–17:05（JH216 16:20抵達，時間為預估，待確認）
 
 下車地點：Hakuba Views, 白馬
 人數：2
@@ -680,16 +752,24 @@
           <span class="budget-amt-pp">NT$26,481 / person</span>
         </span>
       </div>
+      <div class="budget-row">
+        <span class="budget-swatch" style="background:var(--accent4);"></span>
+        <span class="budget-name">Hotel K (Yuzawa)</span>
+        <span class="budget-figures">
+          <span class="budget-amt">NT$77,350</span>
+          <span class="budget-amt-pp">NT$38,675 / person</span>
+        </span>
+      </div>
     </div>
     <div class="budget-total">
       <span class="lbl">Total booked</span>
-      <span class="val">NT$259,622</span>
+      <span class="val">NT$336,972</span>
     </div>
     <div class="budget-total-pp">
       <span class="lbl">Per person (÷2)</span>
-      <span class="val">NT$129,811</span>
+      <span class="val">NT$168,486</span>
     </div>
-    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, and any bus/transit tickets.</p>
+    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet plus Hotel K, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Hotel K is reserved but payment to 珍珍 (Jenjen) hasn't been sent yet. JH216 (CTS → MMJ) is now booked but its fare isn't reflected in the Flights total above — add it once you have the receipt. Not yet included: The Vale Rusutsu, Hakuba Views, any bus/transit tickets, and both Yuzawa-trip flights.</p>
   </div>
 
   </div><!-- /panel-budget -->
