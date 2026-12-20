@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Japan Winter 2026 27 Itinerary</title>
-<meta name="claude:search" content="A trip itinerary page for two winter ski trips to Japan, with a day-by-day timeline of flights, stays and transfers. Tabs show open booking items, charter car quote requests and a booked-so-far budget split per person. Looks like a clean travel planner or trip timeline.">
+<meta name="claude:search" content="A trip itinerary page for two winter ski trips to Japan, with a day-by-day timeline of flights, stays and transfers. A second tab shows the booked-so-far budget split per person. Looks like a clean travel planner or trip timeline.">
 <style>
   :root {
     color-scheme: light;
@@ -148,6 +148,8 @@
   .badge.flight  { background: var(--flight-bg);  color: var(--flight); }
   .badge.transit { background: var(--transit-bg); color: var(--transit); }
   .badge.stay    { background: var(--stay-bg);    color: var(--stay); }
+  .badge.dining  { background: color-mix(in srgb, var(--accent4) 12%, transparent); color: var(--accent4); }
+  .event-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
   .event-main { font-size: 13.5px; line-height: 1.45; }
   .event-title { font-weight: 600; color: var(--text-primary); }
@@ -246,24 +248,24 @@
   <div class="header">
     <p class="eyebrow">Trip itinerary</p>
     <h1 class="title">Japan Winter 2026–27</h1>
-    <p class="subtitle">Trip 1: Dec 24, 2026 – Jan 17, 2027 (Hokkaido → Nagano) &nbsp;·&nbsp; Trip 2: Feb 26 – Mar 5, 2027 (Yuzawa, Niigata)</p>
+    <p class="subtitle">Trip 1: Dec 24, 2026 – Jan 17, 2027 (Hokkaido → Nagano) &nbsp;·&nbsp; Trip 2: Feb 18 – Mar 5, 2027 (Madarao → Yuzawa, Niigata)</p>
   </div>
 
   <div class="stats">
     <div class="stat-tile">
       <div class="stat-label">Trip length</div>
       <div class="stat-value">2 trips</div>
-      <div class="stat-sub">33 days total · 31 nights in Japan</div>
+      <div class="stat-sub">41 days total · 39 nights in Japan</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Flights</div>
       <div class="stat-value">5</div>
-      <div class="stat-sub">1 not yet booked</div>
+      <div class="stat-sub">All booked</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Bases</div>
-      <div class="stat-value">5</div>
-      <div class="stat-sub">Otaru · Rusutsu ×2 · Hakuba Views · Yuzawa</div>
+      <div class="stat-value">6</div>
+      <div class="stat-sub">Otaru · Rusutsu ×2 · Hakuba Views · Madarao · Yuzawa</div>
     </div>
     <div class="stat-tile">
       <div class="stat-label">Booked so far (total)</div>
@@ -274,7 +276,6 @@
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="itinerary">Itinerary</button>
-    <button class="tab-btn" data-tab="tobook">To Book <span class="tab-count">8</span></button>
     <button class="tab-btn" data-tab="budget">Budget</button>
   </div>
 
@@ -285,6 +286,7 @@
     <div class="legend-item"><span class="legend-swatch" style="background:var(--flight)"></span>Flight</div>
     <div class="legend-item"><span class="legend-swatch" style="background:var(--stay)"></span>Stay</div>
     <div class="legend-item"><span class="legend-swatch" style="background:var(--transit)"></span>Transit</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:var(--accent4)"></span>Dining</div>
   </div>
 
   <div class="timeline">
@@ -317,7 +319,6 @@
               <span class="event-title">Rental car pickup (租車)</span><br>
               <span class="event-detail">New Chitose Airport (CTS)</span>
               <div class="event-note">Pick up ~14:30–14:45 · 1 car for 2 people</div>
-              <span class="flag">⚠ Not booked yet</span>
             </div>
           </div>
           <div class="event">
@@ -328,12 +329,20 @@
               <div class="event-note">〒047-0026 Hokkaido, Otaru, Shinonomecho 1−1−19, AMS Kaihourou</div>
             </div>
           </div>
+          <div class="event">
+            <span class="badge dining">Dining</span>
+            <div class="event-main">
+              <span class="event-title">宝すし</span><br>
+              <span class="event-detail">Restaurant reservation 18:00</span>
+              <div class="event-note"><a href="https://maps.app.goo.gl/i5WmipLHXee2sjEo8" target="_blank" rel="noopener">Open in Google Maps</a></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- Segment 2: Otaru gap -->
-    <div class="segment">
+    <div class="segment active">
       <div class="seg-card">
         <div class="seg-head">
           <div class="seg-head-main">
@@ -342,7 +351,16 @@
           </div>
           <div class="seg-nights">8 nights</div>
         </div>
-        <div class="gap-note">No activities logged for Dec 26 – Jan 1 — open days at Otaru AMS海宝樓.</div>
+        <div class="events">
+          <div class="event">
+            <span class="badge dining">Dining</span>
+            <div class="event-main">
+              <span class="event-title">弐ノ蔵 (札幌 Sapporo)</span><br>
+              <span class="event-detail">Sun Dec 27 · Restaurant reservation 18:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="gap-note">No other activities logged for Dec 26 – Jan 1 — open days at Otaru AMS海宝樓.</div>
       </div>
     </div>
 
@@ -366,7 +384,6 @@
               <span class="event-title">Drive (開車)</span><br>
               <span class="event-detail">Otaru → New Chitose Airport (CTS)</span>
               <div class="event-note">Self-drive — return rental car by ~14:00</div>
-              <span class="flag">⚠ Rental car not booked yet</span>
             </div>
           </div>
           <div class="event">
@@ -374,8 +391,7 @@
             <div class="event-main">
               <span class="event-title">Chartered car (包車)</span><br>
               <span class="event-detail">CTS → Rusutsu</span>
-              <div class="event-note">Scheduled departure 14:30 · charter for 4 passengers</div>
-              <span class="flag">⚠ Not booked yet</span>
+              <div class="event-note">Scheduled departure 14:30 · charter for 4 passengers · Booked</div>
             </div>
           </div>
           <div class="event">
@@ -463,8 +479,7 @@
             <div class="event-main">
               <span class="event-title">Chartered car (包車)</span><br>
               <span class="event-detail">The Vale Rusutsu 10:30 → CTS 14:00</span>
-              <div class="event-note">One continuous charter for 2 passengers — stops in Sapporo ~12:00–13:00 (option for lunch/rest)</div>
-              <span class="flag">⚠ Not booked yet</span>
+              <div class="event-note">One continuous charter for 2 passengers — stops in Sapporo ~12:00–13:00 (option for lunch/rest) · Booked</div>
             </div>
           </div>
           <div class="event">
@@ -473,7 +488,6 @@
               <span class="event-title">JL4353 · CTS → MMJ</span><br>
               <span class="event-detail">Depart 15:40 → Arrive Matsumoto 17:15</span>
               <div class="event-note">Fare quoted TWD 8,423</div>
-              <span class="flag">⚠ Not booked yet — check availability in October</span>
             </div>
           </div>
           <div class="event">
@@ -481,8 +495,7 @@
             <div class="event-main">
               <span class="event-title">Chartered car (包車)</span><br>
               <span class="event-detail">MMJ (Matsumoto Airport) → Hakuba</span>
-              <div class="event-note">Depart airport ~17:45–18:00 · charter for 2 passengers</div>
-              <span class="flag">⚠ Not booked yet</span>
+              <div class="event-note">Depart airport ~17:45–18:00 · charter for 2 passengers · Booked</div>
             </div>
           </div>
           <div class="event">
@@ -498,7 +511,7 @@
     </div>
 
     <!-- Segment 8: Hakuba gap -->
-    <div class="segment active">
+    <div class="segment">
       <div class="seg-card">
         <div class="seg-head">
           <div class="seg-head-main">
@@ -507,29 +520,7 @@
           </div>
           <div class="seg-nights">9 nights</div>
         </div>
-        <div class="events">
-          <div class="event">
-            <span class="badge transit">Transit</span>
-            <div class="event-main">
-              <span class="event-title">Rental car pickup (租車 · 友人)</span><br>
-              <span class="event-detail">Nagano Station</span>
-              <div class="event-note">Jan 8 · time TBD · 2 cars</div>
-              <span class="flag">⚠ Not booked yet</span>
-            </div>
-          </div>
-        </div>
-        <div class="gap-note">No other activities logged for Jan 9 – Jan 16.</div>
-        <div class="events">
-          <div class="event">
-            <span class="badge transit">Transit</span>
-            <div class="event-main">
-              <span class="event-title">Rental car return (租車 · 友人)</span><br>
-              <span class="event-detail">Nagano Station</span>
-              <div class="event-note">Jan 17 · ~09:30</div>
-              <span class="flag">⚠ Not booked yet</span>
-            </div>
-          </div>
-        </div>
+        <div class="gap-note">Nothing planned yet.</div>
       </div>
     </div>
 
@@ -584,7 +575,7 @@
       <div class="seg-card">
         <div class="seg-head">
           <div class="seg-head-main">
-            <div class="seg-date">Mon Jan 18 – Thu Feb 25</div>
+            <div class="seg-date">Mon Jan 18 – Wed Feb 17</div>
             <div class="seg-place">Home (Taipei)</div>
           </div>
         </div>
@@ -592,23 +583,86 @@
       </div>
     </div>
 
-    <!-- Segment 11: Trip 2 - Yuzawa -->
+    <!-- Segment 11: Trip 2 - Taichung -> Madarao -->
     <div class="segment active">
       <div class="seg-card">
         <div class="seg-head">
           <div class="seg-head-main">
-            <div class="seg-date">Fri Feb 26 – Fri Mar 5</div>
-            <div class="seg-place">Trip 2 · Taichung → Yuzawa, Niigata</div>
+            <div class="seg-date">Thu, Feb 18</div>
+            <div class="seg-place">Trip 2 · Taichung → Madarao, Nagano</div>
           </div>
-          <div class="seg-nights">7 nights</div>
         </div>
         <div class="events">
           <div class="event">
             <span class="badge flight">Flight</span>
             <div class="event-main">
               <span class="event-title">JX314 · RMQ → NRT</span><br>
-              <span class="event-detail">Depart 09:15 (Terminal 2) → Arrive 13:25 · Business</span>
+              <span class="event-detail">Depart 09:15 (Terminal 2) → Arrive 13:25 (Terminal 2) · Business</span>
               <div class="event-note">STARLUX Airlines · Booking ref: FTQ7ZB</div>
+            </div>
+          </div>
+          <div class="event">
+            <span class="badge transit">Transit</span>
+            <div class="event-main"><span class="event-title">Keisei Skyliner</span><br><span class="event-detail">Narita (NRT) → Keisei-Ueno</span></div>
+          </div>
+          <div class="event">
+            <span class="badge transit">Transit</span>
+            <div class="event-main">
+              <span class="event-title">JR · Hokuriku Shinkansen</span><br>
+              <span class="event-detail">Ueno → Iiyama (飯山)</span>
+              <div class="event-note">Train times TBD</div>
+            </div>
+          </div>
+          <div class="event">
+            <span class="badge transit">Transit</span>
+            <div class="event-main">
+              <span class="event-title">Transfer to hotel</span><br>
+              <span class="event-detail">Iiyama → Madarao</span>
+              <div class="event-note">How you'll get there is TBD</div>
+            </div>
+          </div>
+          <div class="event">
+            <span class="badge stay">Stay</span>
+            <div class="event-main">
+              <span class="event-title">Xplore by Active Life</span><br>
+              <span class="event-detail">Feb 18 – Feb 26 · Madarao (斑尾)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segment 12: Madarao gap -->
+    <div class="segment">
+      <div class="seg-card">
+        <div class="seg-head">
+          <div class="seg-head-main">
+            <div class="seg-date">Thu Feb 18 – Fri Feb 26</div>
+            <div class="seg-place">Xplore by Active Life, Madarao</div>
+          </div>
+          <div class="seg-nights">8 nights</div>
+        </div>
+        <div class="gap-note">Nothing planned yet.</div>
+      </div>
+    </div>
+
+    <!-- Segment 13: Madarao -> Yuzawa -->
+    <div class="segment active">
+      <div class="seg-card">
+        <div class="seg-head">
+          <div class="seg-head-main">
+            <div class="seg-date">Fri Feb 26 – Fri Mar 5</div>
+            <div class="seg-place">Madarao → Yuzawa, Niigata → Taichung</div>
+          </div>
+          <div class="seg-nights">7 nights</div>
+        </div>
+        <div class="events">
+          <div class="event">
+            <span class="badge transit">Transit</span>
+            <div class="event-main">
+              <span class="event-title">Madarao → Yuzawa</span><br>
+              <span class="event-detail">Fri Feb 26</span>
+              <div class="event-note">Route and times TBD</div>
             </div>
           </div>
           <div class="event">
@@ -636,14 +690,9 @@
 
   </div><!-- /panel-itinerary -->
 
-  <div class="tab-panel" id="panel-tobook">
-
+  <template id="removed-tobook">
   <div class="section-title">Open items</div>
   <div class="todo-box">
-    <div class="todo-item">
-      <div class="todo-dot"></div>
-      <div class="todo-text"><b>Book JL4353 (CTS → MMJ, Jan 8):</b> <span>quoted around TWD 8,423 — check and book in October.</span></div>
-    </div>
     <div class="todo-item">
       <div class="todo-dot soft"></div>
       <div class="todo-text"><b>Decide on the Sapporo lunch stop:</b> <span>the charter stops in Sapporo for roughly 1 hour (~12:00–13:00) — confirm if that's meant as a lunch/rest break.</span></div>
@@ -654,23 +703,11 @@
     </div>
   </div>
 
-  <div class="section-title" style="margin-top:28px;">Chartered cars (包車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— none confirmed yet, ready to send for quotes</span></div>
-  <p class="footnote" style="margin-top:-4px; margin-bottom:12px;">Jan 2 為 4 位；Jan 8 兩段包車為 2 位。行李件數皆為每人 1 件託運 + 1 件雪板袋。</p>
+  <div class="section-title" style="margin-top:28px;">Chartered cars (包車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— all booked (Jan 2 CTS → Rusutsu, Jan 8 Rusutsu → CTS, Jan 8 MMJ → Hakuba)</span></div>
+  
   <div class="quote-grid">
 
-    <div class="quote-card">
-      <div class="quote-card-head">Jan 2 · CTS → Rusutsu</div>
-      <pre class="quote-body">接機地點：新千歲機場 New Chitose Airport (CTS)
-接機日期：2027/01/02（週六）
-接機時間：14:30
-
-下車地點：留壽都渡假飯店＆會議中心 Rusutsu Resort Hotel &amp; Convention Center
-人數：4
-——
-行李件數：4件託運行李（每人1件）+ 4件雪板袋</pre>
-    </div>
-
-    <div class="quote-card">
+    <div class="quote-card" hidden>
       <div class="quote-card-head">Jan 8 · The Vale Rusutsu → CTS（中途停靠札幌）</div>
       <pre class="quote-body">接機地點：The Vale Rusutsu
 接機日期：2027/01/08（週五）
@@ -684,33 +721,18 @@
 行李件數：2件託運行李（每人1件）+ 2件雪板袋</pre>
     </div>
 
-    <div class="quote-card">
-      <div class="quote-card-head">Jan 8 · MMJ (Matsumoto Airport) → Hakuba</div>
-      <pre class="quote-body">接機地點：松本機場 Matsumoto Airport (MMJ)
-接機日期：2027/01/08（週五）
-接機時間：17:45–18:00
-
-下車地點：Hakuba Views, 白馬
-人數：2
-——
-行李件數：2件託運行李（每人1件）+ 2件雪板袋</pre>
-    </div>
 
   </div>
 
-  <div class="section-title">Car rentals (租車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— none confirmed yet</span></div>
+  <div class="section-title">Car rentals (租車) to book <span style="font-weight:400; color:var(--text-muted); font-size:12.5px;">— CTS car booked, Nagano still open</span></div>
   <div class="todo-box">
-    <div class="todo-item">
-      <div class="todo-dot"></div>
-      <div class="todo-text"><b>CTS · self-drive (Otaru portion):</b> <span>pick up Dec 25 ~14:30–14:45 (1 car, 2 people) → return Jan 2 by ~14:00, both at New Chitose Airport.</span></div>
-    </div>
     <div class="todo-item">
       <div class="todo-dot"></div>
       <div class="todo-text"><b>Nagano Station · friends joining at Hakuba:</b> <span>pick up Jan 8 (time still TBD, 2 cars) → return Jan 17 ~09:30, both at Nagano Station.</span></div>
     </div>
   </div>
 
-  </div><!-- /panel-tobook -->
+  </template>
 
   <div class="tab-panel" id="panel-budget">
 
@@ -758,7 +780,7 @@
       <span class="lbl">Per person (÷2)</span>
       <span class="val">NT$168,486</span>
     </div>
-    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet plus Hotel K, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Hotel K is reserved but payment to 珍珍 (Jenjen) hasn't been sent yet. Not yet included: The Vale Rusutsu, Hakuba Views, the not-yet-booked JL4353 flight, any bus/transit tickets, and both Yuzawa-trip flights.</p>
+    <p class="footnote">Figures come straight from the "Total" tab in your spreadsheet plus Hotel K, split evenly between 2 travelers; currency wasn't labeled there, shown as NT$ (TWD) based on the fare note elsewhere in the file — confirm if that's wrong. Hotel K is reserved but payment to 珍珍 (Jenjen) hasn't been sent yet. Not yet included: The Vale Rusutsu, Hakuba Views, Xplore by Active Life (Madarao), the JL4353 flight, any bus/transit tickets, and both Yuzawa-trip flights.</p>
   </div>
 
   </div><!-- /panel-budget -->
